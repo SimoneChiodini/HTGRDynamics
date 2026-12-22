@@ -1,12 +1,168 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HTGRDynamics - Tracker Tesi</title>
+  <title>HTGRDynamics — Modelica Library Documentation</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --accent: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e3a5f 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.4rem; margin-bottom: 0.6rem; letter-spacing: -0.02em; }
+    header p { max-width: 720px; margin: 0 auto 1.8rem; color: #cbd5e1; font-size: 1.05rem; }
+    .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background-color: #3b82f6; color: #ffffff; }
+    .btn-secondary { background-color: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); }
+    main { max-width: 960px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.8rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    th { background-color: #f1f5f9; color: var(--primary); font-weight: 600; }
+    code {
+      background-color: #f1f5f9;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      color: #0f172a;
+    }
+    ul { padding-left: 1.3rem; }
+    li { margin-bottom: 0.55rem; }
+    .callout {
+      background-color: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.94rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
 </head>
 <body>
-  <h1>HTGRDynamics — Stato Lavori</h1>
-  <p>Monitoraggio modelli Modelica e documentazione LaTeX.</p>
+
+<header>
+  <h1>HTGRDynamics</h1>
+  <p>Modelica library for steady-state and dynamic load-following simulations of a Pebble-Bed High-Temperature Gas-Cooled Reactor (PBHTGR), featuring the Helical Coil Once-Through Steam Generator (HCOTSG) and Balance of Plant.</p>
+  <div class="btn-group">
+    <a href="https://github.com/SimoneChiodini/HTGRDynamics" class="btn btn-primary">View Repository on GitHub</a>
+    <a href="https://github.com/SimoneChiodini/HTGRDynamics/archive/refs/heads/main.zip" class="btn btn-secondary">Download Library (.ZIP)</a>
+    <a href="docs/HTGRDynamics_Manual.pdf" class="btn btn-secondary">Technical Manual (PDF)</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>Library Architecture</h2>
+    <p>The library is structured as a multi-file Modelica package inside <code>HTGRDynamics/</code>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Sub-package</th>
+          <th>Key Verified Models</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>SteamGenerator</code></td>
+          <td><code>HCOTSG</code>, <code>HCOTSG_StandAlone</code></td>
+          <td>Helical Coil Once-Through Steam Generator model and standalone boundary-condition test.</td>
+        </tr>
+        <tr>
+          <td><code>BalanceOfPlant</code></td>
+          <td><code>BoP_WithPumps</code>, <code>BoP_NoPumps</code></td>
+          <td>Secondary-side Balance of Plant configurations, component tests, and archived variants.</td>
+        </tr>
+        <tr>
+          <td><code>Sim_SteadyState</code></td>
+          <td><code>HCOTSG_BoP_WithPumps</code>, <code>FullPlant_NoPumps</code></td>
+          <td>Steady-state coupled thermal-hydraulic simulations (steam generator + BoP / full plant).</td>
+        </tr>
+        <tr>
+          <td><code>Sim_LoadFollowing</code></td>
+          <td><code>HCOTSG_BoP_Main</code></td>
+          <td>Closed-loop dynamic load-following transient simulation with control loops.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Required Dependencies</h2>
+    <p>Load the following libraries in your Modelica environment before opening <code>HTGRDynamics/package.mo</code>:</p>
+    <ul>
+      <li><strong>Modelica Standard Library (MSL):</strong> Included with Dymola and OpenModelica.</li>
+      <li><strong>ThermoPower:</strong> Open-source thermal-hydraulic library (publicly available on GitHub / OpenModelica Package Manager).</li>
+      <li><strong>TANDEM:</strong> Balance of Plant and energy system library developed at <strong>Politecnico di Milano</strong> <em>(must be requested from the Politecnico di Milano research group)</em>.</li>
+      <li><strong>NRGcollection:</strong> Nuclear reactor core library developed at <strong>Politecnico di Milano</strong> <em>(required only for full-plant coupled simulations; must be requested from Politecnico di Milano / thesis supervisors)</em>.</li>
+    </ul>
+    <div class="callout">
+      <strong>Important Loading Note:</strong> Always load the top-level <code>HTGRDynamics/package.mo</code> file. Do not open <code>package.mo</code> files inside individual sub-folders directly.
+    </div>
+  </section>
+
+  <section>
+    <h2>Environment &amp; Handover Notes</h2>
+    <ul>
+      <li><strong>Dymola vs. OpenModelica:</strong> All HCOTSG and Balance of Plant models (<code>HCOTSG_StandAlone</code>, <code>HCOTSG_BoP_WithPumps</code>, <code>HCOTSG_BoP_Main</code>) pass check and simulation in both OpenModelica and Dymola. Coupled models including <code>NRGcollection.Nuclear</code> require <strong>Dymola</strong> due to legacy syntax conventions.</li>
+      <li><strong>Reactor Core Path:</strong> In <code>Sim_SteadyState.FullPlant_NoPumps</code>, the reactor core component still points to the legacy <code>Thesis_work</code> namespace and should be relinked locally to the official <code>NRGcollection</code> core package.</li>
+      <li><strong>Documentation:</strong> The complete mathematical formulation, component parameters, and simulation guide are compiled in LaTeX inside the <code>docs/</code> directory.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  HTGRDynamics Modelica Library &mdash; Developed by Simone Chiodini (Politecnico di Milano)
+</footer>
+
 </body>
 </html>
