@@ -124,13 +124,13 @@
         </tr>
         <tr>
           <td><code>Sim_SteadyState</code></td>
-          <td><code>HCOTSG_BoP_WithPumps</code>, <code>FullPlant_NoPumps</code></td>
-          <td>Steady-state coupled thermal-hydraulic simulations (steam generator + BoP / full plant).</td>
+          <td><code>FullPlant_NoPumps</code>, <code>HCOTSG_BoP_WithPumps</code></td>
+          <td>Steady-state coupled full-plant simulation (Core, Steam Generator, and BoP without pump models) and SG+BoP steady-state setup.</td>
         </tr>
         <tr>
           <td><code>Sim_LoadFollowing</code></td>
           <td><code>HCOTSG_BoP_Main</code></td>
-          <td>Closed-loop dynamic load-following transient simulation with control loops.</td>
+          <td>Dynamic load-following transient simulation of the secondary cycle only (Steam Generator and Balance of Plant, without reactor core).</td>
         </tr>
       </tbody>
     </table>
@@ -138,12 +138,12 @@
 
   <section>
     <h2>Required Dependencies</h2>
-    <p>Load the following libraries in your Modelica environment before opening <code>HTGRDynamics/package.mo</code>:</p>
+    <p>Load the following libraries in <strong>Dymola</strong> before opening <code>HTGRDynamics/package.mo</code>:</p>
     <ul>
-      <li><strong>Modelica Standard Library (MSL):</strong> Included with Dymola and OpenModelica.</li>
-      <li><strong>ThermoPower:</strong> Open-source thermal-hydraulic library (publicly available on GitHub / OpenModelica Package Manager).</li>
+      <li><strong>Modelica Standard Library (MSL):</strong> Included with Dymola.</li>
+      <li><strong>ThermoPower:</strong> Open-source thermal-hydraulic library (publicly available on GitHub).</li>
       <li><strong>TANDEM:</strong> Balance of Plant and energy system library developed at <strong>Politecnico di Milano</strong> <em>(must be requested from the Politecnico di Milano research group)</em>.</li>
-      <li><strong>NRGcollection:</strong> Nuclear reactor core library developed at <strong>Politecnico di Milano</strong> <em>(required only for full-plant coupled simulations; must be requested from Politecnico di Milano / thesis supervisors)</em>.</li>
+      <li><strong>NRGcollection:</strong> Nuclear reactor core library developed at <strong>Politecnico di Milano</strong> <em>(required for full-plant coupled simulations; must be requested from Politecnico di Milano / thesis supervisors)</em>.</li>
     </ul>
     <div class="callout">
       <strong>Important Loading Note:</strong> Always load the top-level <code>HTGRDynamics/package.mo</code> file. Do not open <code>package.mo</code> files inside individual sub-folders directly.
@@ -153,8 +153,8 @@
   <section>
     <h2>Environment &amp; Handover Notes</h2>
     <ul>
-      <li><strong>Dymola vs. OpenModelica:</strong> All HCOTSG and Balance of Plant models (<code>HCOTSG_StandAlone</code>, <code>HCOTSG_BoP_WithPumps</code>, <code>HCOTSG_BoP_Main</code>) pass check and simulation in both OpenModelica and Dymola. Coupled models including <code>NRGcollection.Nuclear</code> require <strong>Dymola</strong> due to legacy syntax conventions.</li>
-      <li><strong>Reactor Core Path:</strong> In <code>Sim_SteadyState.FullPlant_NoPumps</code>, the reactor core component still points to the legacy <code>Thesis_work</code> namespace and should be relinked locally to the official <code>NRGcollection</code> core package.</li>
+      <li><strong>Simulation Environment (Dymola):</strong> The entire <code>HTGRDynamics</code> library was developed and verified in <strong>Dymola</strong>. Using Dymola is required to run all models smoothly, as OpenModelica exhibits compiler and solver compatibility issues with several components and dependent libraries.</li>
+      <li><strong>Reactor Core Path:</strong> In <code>Sim_SteadyState.FullPlant_NoPumps</code>, the reactor core component still points to the legacy <code>Thesis_work</code> namespace and must be relinked locally to the official <code>NRGcollection</code> core package provided by Politecnico di Milano.</li>
       <li><strong>Documentation:</strong> The complete mathematical formulation, component parameters, and simulation guide are compiled in LaTeX inside the <code>docs/</code> directory.</li>
     </ul>
   </section>
